@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resource Hub</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg: #0a0a0f;
+            --card: #12121a;
+            --card-hover: #1a1a25;
+            --border: #1e1e2e;
+            --text: #e4e4e7;
+            --text-dim: #d4d4d8;
+            --accent: #6366f1;
+            --accent-dim: #4f46e5;
+            --green: #22c55e;
+            --yellow: #eab308;
+            --red: #ef4444;
+            --purple: #a855f7;
+        }
+        
+        /* Category colors */
+        --cat-llm: #818cf8;
+        --cat-agents: #22c55e;
+        --cat-quantization: #f59e0b;
+        --cat-vector-db: #ec4899;
+        --cat-rag: #f472b6;
+        --cat-inference: #f97316;
+        --cat-lora: #14b8a6;
+        --cat-embedding: #7c3aed;
+        --cat-cloud: #3b82f6;
+        --cat-monitoring: #8b5cf6;
+        --cat-development: #64748b;
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0f;
+            color: #e4e4e7;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+        
+        header {
+            background: #12121a;
+            border-bottom: 1px solid #1e1e2e;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6366f1, var(--purple));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0a0a0f;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            color: #e4e4e7;
+            font-size: 0.95rem;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+        
+        .stats-bar {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .stats-bar .stat {
+            text-align: center;
+        }
+        
+        .stats-bar .num {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #e4e4e7;
+        }
+        
+        .stats-bar .label {
+            color: #d4d4d8;
+            font-size: 0.75rem;
+        }
+        
+        main {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 2rem;
+        }
+        
+        .sidebar {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+        
+        .filter-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-section h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #d4d4d8;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+        
+        .cat-btn {
+            padding: 0.5rem 0.75rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            color: #e4e4e7;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.15s;
+        }
+        
+        .cat-btn:hover {
+            background: #12121a;
+        }
+        
+        .cat-btn.active {
+            background: #4f46e5;
+            border-color: #6366f1;
+        }
+        
+        .cat-btn .cat-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cat-btn .cat-icon {
+            font-size: 1rem;
+        }
+        
+        .cat-btn .cat-count {
+            color: #d4d4d8;
+            font-size: 0.75rem;
+            background: #0a0a0f;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+        }
+        
+        .cat-btn.active .cat-count {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .pricing-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .pricing-btn {
+            padding: 0.4rem 0.75rem;
+            background: #0a0a0f;
+            border: 1px solid #1e1e2e;
+            border-radius: 20px;
+            color: #d4d4d8;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.15s;
+        }
+        
+        .pricing-btn:hover {
+            border-color: #6366f1;
+            color: #e4e4e7;
+        }
+        
+        .pricing-btn.active {
+            background: #4f46e5;
+            border-color: #6366f1;
+            color: #e4e4e7;
+        }
+        
+        .content {
+            min-width: 0;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .view-btn {
+            padding: 0.5rem;
+            background: #0a0a0f;
+            border: 1px solid #1e1e2e;
+            border-radius: 6px;
+            color: #d4d4d8;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .view-btn.active {
+            background: #4f46e5;
+            border-color: #6366f1;
+            color: #e4e4e7;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1rem;
+        }
+        
+        .resource-card {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--cat-color, #6366f1);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .resource-card:hover {
+            background: #1a1a25;
+            border-color: #6366f1;
+            transform: translateY(-2px);
+        }
+        
+        .resource-card:hover::before {
+            opacity: 1;
+        }
+        
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .resource-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #e4e4e7;
+            word-break: break-word;
+        }
+        
+        .resource-provider {
+            font-size: 0.8rem;
+            color: #d4d4d8;
+            margin-top: 0.2rem;
+        }
+        
+        .badges {
+            display: flex;
+            gap: 0.25rem;
+            flex-shrink: 0;
+        }
+        
+        .badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        
+        .badge-verified {
+            background: #22c55e;
+            color: #000;
+        }
+        
+        .resource-description {
+            font-size: 0.85rem;
+            color: #d4d4d8;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .resource-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .meta-tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: #0a0a0f;
+            color: #d4d4d8;
+        }
+        
+        .meta-tag.category {
+            color: var(--cat-color, #6366f1);
+            background: color-mix(in srgb, var(--cat-color, #6366f1) 15%, transparent);
+        }
+        
+        .meta-tag.pricing-free { color: #22c55e; background: rgba(34,197,94,0.15); }
+        .meta-tag.pricing-usage { color: #60a5fa; background: rgba(96,165,250,0.15); }
+        .meta-tag.pricing-sub { color: #c4b5fd; background: rgba(196,181,253,0.15); }
+        
+        .resource-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.75rem;
+            border-top: 1px solid #1e1e2e;
+        }
+        
+        .benchmarks-mini {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .bench-mini {
+            text-align: center;
+        }
+        
+        .bench-mini .label {
+            font-size: 0.6rem;
+            color: #d4d4d8;
+            text-transform: uppercase;
+        }
+        
+        .bench-mini .value {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #22c55e;
+        }
+        
+        .no-bench {
+            font-size: 0.75rem;
+            color: #d4d4d8;
+        }
+        
+        .category-icon {
+            font-size: 1.1rem;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #1e1e2e;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+        }
+        
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--cat-color, #6366f1);
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: #d4d4d8;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .modal-provider {
+            color: #d4d4d8;
+            margin-top: 0.25rem;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-section h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #d4d4d8;
+            margin-bottom: 0.75rem;
+        }
+        
+        .modal-description {
+            color: #d4d4d8;
+            line-height: 1.7;
+        }
+        
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .benchmarks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .bench-card {
+            background: #0a0a0f;
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        
+        .bench-card .name {
+            font-size: 0.65rem;
+            color: #d4d4d8;
+            margin-bottom: 0.25rem;
+        }
+        
+        .bench-card .score {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #22c55e;
+        }
+        
+        .bench-card .source {
+            font-size: 0.6rem;
+            color: #d4d4d8;
+        }
+        
+        .links-grid {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .link-btn {
+            padding: 0.5rem 1rem;
+            background: #0a0a0f;
+            border: 1px solid #1e1e2e;
+            border-radius: 6px;
+            color: #6366f1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+        
+        .link-btn:hover {
+            background: #4f46e5;
+            border-color: #6366f1;
+            color: #e4e4e7;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #d4d4d8;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #d4d4d8;
+        }
+        
+        /* Category color coding */
+        [data-category="llm"] { --cat-color: var(--cat-llm); }
+        [data-category="agents"] { --cat-color: var(--cat-agents); }
+        [data-category="quantization"] { --cat-color: var(--cat-quantization); }
+        [data-category="vector-db"] { --cat-color: var(--cat-vector-db); }
+        [data-category="rag"] { --cat-color: var(--cat-rag); }
+        [data-category="inference"] { --cat-color: var(--cat-inference); }
+        [data-category="lora"] { --cat-color: var(--cat-lora); }
+        [data-category="embedding"] { --cat-color: var(--cat-embedding); }
+        [data-category="cloud"] { --cat-color: var(--cat-cloud); }
+        [data-category="monitoring"] { --cat-color: var(--cat-monitoring); }
+        [data-category="development"] { --cat-color: var(--cat-development); }
+        
+        @media (max-width: 1000px) {
+            main { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .category-list { flex-direction: row; flex-wrap: wrap; }
+            .cat-btn { flex: 0 0 auto; }
+        }
+        
+        @media (max-width: 600px) {
+            .header-content { flex-direction: column; }
+            .stats-bar { justify-content: center; }
+            .resources-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Compare bar */
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1a1a25;
+            border-top: 2px solid #6366f1;
+            padding: 0.75rem 2rem;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .compare-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            max-width: 1500px;
+            width: 100%;
+        }
+        
+        #compare-count {
+            font-weight: 600;
+            color: #e4e4e7;
+        }
+        
+        .compare-btn {
+            padding: 0.5rem 1.5rem;
+            background: #6366f1;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .compare-btn:hover {
+            background: #4f46e5;
+        }
+        
+        .compare-clear {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #1e1e2e;
+            border-radius: 6px;
+            color: #a1a1aa;
+            cursor: pointer;
+        }
+        
+        .compare-clear:hover {
+            border-color: #6366f1;
+            color: #e4e4e7;
+        }
+        
+        .compare-checkbox {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        /* Comparison modal */
+        .comparison-grid {
+            display: grid;
+            gap: 1px;
+            background: #1e1e2e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 150px repeat(var(--cols, 2), 1fr);
+            background: #12121a;
+        }
+        
+        .comparison-row:nth-child(even) {
+            background: #0a0a0f;
+        }
+        
+        .comparison-cell {
+            padding: 0.75rem;
+            font-size: 0.85rem;
+        }
+        
+        .comparison-cell.header {
+            font-weight: 600;
+            color: #e4e4e7;
+            background: #1a1a25;
+        }
+        
+        .comparison-cell.label {
+            color: #a1a1aa;
+            background: #1a1a25;
+        }
+        
+        .comparison-cell .resource-name {
+            font-weight: 600;
+            color: #6366f1;
+        }
+        
+        .comparison-bench {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .comparison-bench-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        
+        .comparison-bench-item .bench-name {
+            color: #a1a1aa;
+        }
+        
+        .comparison-bench-item .bench-val {
+            font-weight: 600;
+            color: #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <span>AI Resource Hub</span>
+            </div>
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search models, tools, infrastructure...">
+            </div>
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="num" id="total-count">-</div>
+                    <div class="label">Resources</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="verified-count">-</div>
+                    <div class="label">Verified</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3>📂 Categories</h3>
+                <div class="category-list" id="categories"></div>
+            </div>
+            
+            <div class="filter-section">
+                <h3>💰 Pricing</h3>
+                <div class="pricing-filters" id="pricing-filters">
+                    <button class="pricing-btn active" data-pricing="">All</button>
+                    <button class="pricing-btn" data-pricing="free">Free</button>
+                    <button class="pricing-btn" data-pricing="usage">Usage</button>
+                    <button class="pricing-btn" data-pricing="subscription">Subscription</button>
+                    <button class="pricing-btn" data-pricing="freemium">Freemium</button>
+                </div>
+            </div>
+        </aside>
+        
+        <section class="content">
+            <div class="content-header">
+                <h2 class="content-title" id="content-title">All Resources</h2>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">▦</button>
+                </div>
+            </div>
+            <div id="resources-container" class="resources-grid">
+                <div class="loading">Loading resources...</div>
+            </div>
+        </section>
+    </main>
+    
+    <div class="compare-bar" id="compare-bar" style="display:none">
+        <div class="compare-content">
+            <span id="compare-count">0</span> selected
+            <button class="compare-btn" onclick="runComparison()">Compare</button>
+            <button class="compare-clear" onclick="clearCompare()">Clear</button>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-header" id="modal-header">
+                <div>
+                    <div class="modal-name" id="modal-name"></div>
+                    <div class="modal-provider" id="modal-provider"></div>
+                </div>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script>
+        const API = 'http://147.135.114.127:8400';
+        const CAT_ICONS = {
+            'models': '🤖', 'llm': '🧠', 'vision': '👁️', 'audio': '🎵',
+            'embedding': '📊', 'agents': '🤖', 'coding': '💻', 'research': '🔬',
+            'trading': '📈', 'quantization': '🔢', 'distillation': '📉',
+            'memory': '🧠', 'vector-db': '📚', 'rag': '🔍', 'knowledge-graph': '🕸️',
+            'finetuning': '⚙️', 'lora': '🔧', 'rlhf': '🎯', 'datasets': '📁',
+            'serving': '🚀', 'inference': '⚡', 'apis': '🔌',
+            'evaluation': '📏', 'benchmarks': '📐',
+            'tools': '🔧', 'development': '🛠️', 'monitoring': '📊',
+            'infrastructure': '🏗️', 'cloud': '☁️', 'gpu': '🎮'
+        };
+        
+        let resources = [];
+        let categories = [];
+        let compareList = [];
+        let filters = {
+            category: '',
+            pricing: '',
+            search: ''
+        };
+        
+        async function fetchAPI(endpoint) {
+            try {
+                const res = await fetch(`${API}${endpoint}`);
+                if (!res.ok) throw new Error(res.statusText);
+                return await res.json();
+            } catch (e) {
+                console.error('API error:', e);
+                return null;
+            }
+        }
+        
+        async function init() {
+            const [stats, catsData] = await Promise.all([
+                fetchAPI('/api/stats'),
+                fetchAPI('/api/categories')
+            ]);
+            
+            if (stats) {
+                document.getElementById('total-count').textContent = stats.total_resources;
+                document.getElementById('verified-count').textContent = stats.verified;
+            }
+            
+            if (catsData) {
+                categories = catsData.categories;
+                renderCategories();
+            }
+            
+            loadResources();
+        }
+        
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = `
+                <button class="cat-btn ${!filters.category ? 'active' : ''}" data-category="">
+                    <span class="cat-name">📚 All</span>
+                    <span class="cat-count" id="cat-count-all"></span>
+                </button>
+            ` + categories.map(cat => `
+                <button class="cat-btn ${filters.category === cat.slug ? 'active' : ''}" data-category="${cat.slug}">
+                    <span class="cat-name">
+                        <span class="cat-icon">${CAT_ICONS[cat.slug] || '📂'}</span>
+                        <span>${cat.name}</span>
+                    </span>
+                    <span class="cat-count">${cat.resource_count || 0}</span>
+                </button>
+            `).join('');
+            
+            // Show total in "All"
+            const total = categories.reduce((sum, c) => sum + (c.resource_count || 0), 0);
+            document.getElementById('cat-count-all').textContent = total;
+        }
+        
+        async function loadResources() {
+            const container = document.getElementById('resources-container');
+            container.innerHTML = '<div class="loading">Loading resources...</div>';
+            
+            let endpoint = '/api/resources?limit=100';
+            if (filters.category) endpoint += `&category=${filters.category}`;
+            if (filters.pricing) endpoint += `&pricing=${filters.pricing}`;
+            
+            const data = await fetchAPI(endpoint);
+            if (!data) {
+                container.innerHTML = '<div class="empty-state">Failed to load. Is the API running?</div>';
+                return;
+            }
+            
+            resources = data.resources || [];
+            
+            // Apply search filter client-side
+            if (filters.search) {
+                const q = filters.search.toLowerCase();
+                resources = resources.filter(r =>
+                    r.name.toLowerCase().includes(q) ||
+                    (r.description && r.description.toLowerCase().includes(q)) ||
+                    (r.provider && r.provider.toLowerCase().includes(q))
+                );
+            }
+            
+            if (!resources.length) {
+                container.innerHTML = '<div class="empty-state">No resources found.</div>';
+                return;
+            }
+            
+            container.innerHTML = resources.map(r => `
+                <div class="resource-card" data-category="${r.category}" style="position:relative">
+                    <input type="checkbox" class="compare-checkbox" id="compare-${r.id}" onchange="toggleCompare(${r.id}, '${r.name.replace(/'/g, "\\'")}')">
+                    <div onclick="showResource(${r.id})" style="cursor:pointer">
+                        <div class="resource-header">
+                            <div>
+                                <div class="resource-name">${r.name}</div>
+                                <div class="resource-provider">${r.provider || 'Unknown'}</div>
+                            </div>
+                            <div class="badges">
+                                ${r.is_verified ? '<span class="badge badge-verified">✓</span>' : ''}
+                            </div>
+                        </div>
+                        <div class="resource-description">${r.description || 'No description available.'}</div>
+                        <div class="resource-meta">
+                            <span class="meta-tag category">${r.category || 'other'}</span>
+                            <span class="meta-tag ${getPricingClass(r.pricing_model)}">${formatPricing(r.pricing_model)}</span>
+                        </div>
+                        <div class="resource-footer">
+                            <div class="benchmarks-mini" id="bench-${r.id}">
+                                <span class="no-bench">Click for details</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Update title
+            const catName = categories.find(c => c.slug === filters.category)?.name || 'All Resources';
+            document.getElementById('content-title').textContent = catName;
+            
+            // Load benchmarks for first few visible cards
+            resources.slice(0, 12).forEach(r => loadBenchmarks(r.id));
+        }
+        
+        async function loadBenchmarks(resourceId) {
+            const data = await fetchAPI(`/api/benchmarks?resource_id=${resourceId}`);
+            const container = document.getElementById(`bench-${resourceId}`);
+            if (!data || !data.benchmarks || !data.benchmarks.length) {
+                container.innerHTML = '<span class="no-bench">No benchmark data</span>';
+                return;
+            }
+            
+            container.innerHTML = data.benchmarks.slice(0, 3).map(b => `
+                <div class="bench-mini">
+                    <div class="label">${b.benchmark_name}</div>
+                    <div class="value">${b.score}%</div>
+                </div>
+            `).join('');
+        }
+        
+        async function showResource(id) {
+            const [data, benchData, reviewData] = await Promise.all([
+                fetchAPI(`/api/resources/${id}`),
+                fetchAPI(`/api/benchmarks?resource_id=${id}`),
+                fetchAPI(`/api/reviews?resource_id=${id}`)
+            ]);
+
+            if (!data || !data.resource) return;
+
+            const r = data.resource;
+            const benchmarks = benchData?.benchmarks || [];
+            const reviews = reviewData?.reviews || [];
+            const avgRating = reviewData?.avg_rating;
+            const totalReviews = reviewData?.total_reviews || 0;
+
+            // Set category color
+            document.getElementById('modal').style.setProperty('--cat-color',
+                getComputedStyle(document.querySelector(`[data-category="${r.category}"]`) || document.body).getPropertyValue('--cat-color') || '#6366f1'
+            );
+
+            document.getElementById('modal-name').textContent = r.name;
+            document.getElementById('modal-provider').textContent = r.provider || 'Unknown provider';
+
+            let html = `
+                <div class="modal-section">
+                    <p class="modal-description">${r.description || 'No description available.'}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Quick Info</h4>
+                    <div class="modal-meta">
+                        <span class="meta-tag category">${r.category}</span>
+                        <span class="meta-tag ${getPricingClass(r.pricing_model)}">${formatPricing(r.pricing_model)}</span>
+                        ${r.is_verified ? '<span class="badge badge-verified">✓ Verified</span>' : ''}
+                    </div>
+                    ${r.pricing_notes ? `<p style="margin-top:0.75rem;color:#d4d4d8;font-size:0.85rem">${r.pricing_notes}</p>` : ''}
+                </div>
+            `;
+
+            // Reviews section
+            html += `
+                <div class="modal-section">
+                    <h4>
+                        Reviews ${avgRating ? `<span style="color:#22c55e;font-weight:600">★ ${avgRating}</span> <span style="color:#71717a;font-weight:400">(${totalReviews})</span>` : ''}
+                    </h4>
+            `;
+
+            if (reviews.length > 0) {
+                html += reviews.slice(0, 3).map(review => `
+                    <div class="review-card" style="background:#0a0a0f;border-radius:8px;padding:1rem;margin-bottom:0.75rem">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+                            <div style="color:#e4e4e7;font-weight:600">${review.title || 'Review'}</div>
+                            <div style="color:#eab308">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</div>
+                        </div>
+                        <p style="color:#a1a1aa;font-size:0.85rem;margin-bottom:0.5rem">${review.content}</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:0.25rem;margin-bottom:0.5rem">
+                            ${review.pros ? JSON.parse(review.pros).map(p => `<span style="background:#166534;color:#bbf7d0;font-size:0.7rem;padding:0.15rem 0.4rem;border-radius:4px">+ ${p}</span>`).join('') : ''}
+                            ${review.cons ? JSON.parse(review.cons).map(c => `<span style="background:#991b1b;color:#fecaca;font-size:0.7rem;padding:0.15rem 0.4rem;border-radius:4px">- ${c}</span>`).join('') : ''}
+                        </div>
+                        <div style="color:#71717a;font-size:0.75rem">
+                            ${review.use_case ? `Used for: ${review.use_case} · ` : ''}
+                            ${review.reviewer} · ${new Date(review.created_at).toLocaleDateString()}
+                        </div>
+                    </div>
+                `).join('');
+
+                if (totalReviews > 3) {
+                    html += `<p style="color:#6366f1;font-size:0.85rem;text-align:center;cursor:pointer">View all ${totalReviews} reviews</p>`;
+                }
+            } else {
+                html += `<p style="color:#71717a;font-size:0.85rem">No reviews yet. Be the first to review!</p>`;
+            }
+
+            html += `<button class="review-submit-btn" onclick="showReviewForm(${r.id}, '${r.name.replace(/'/g, "\\'")}')" style="margin-top:0.75rem;width:100%;padding:0.75rem;background:#6366f1;border:none;border-radius:6px;color:white;font-weight:600;cursor:pointer">Write a Review</button>`;
+            html += `</div>`;
+
+            if (benchmarks.length) {
+                html += `
+                <div class="modal-section">
+                    <h4>Benchmarks</h4>
+                    <div class="benchmarks-grid">
+                        ${benchmarks.map(b => `
+                            <div class="bench-card">
+                                <div class="name">${b.benchmark_name}</div>
+                                <div class="score">${b.score}%</div>
+                                <div class="source">${b.source || 'Official'}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                `;
+            }
+
+            if (r.website || r.github_url || r.documentation) {
+                html += `
+                <div class="modal-section">
+                    <h4>Links</h4>
+                    <div class="links-grid">
+                        ${r.website ? `<a href="${r.website}" target="_blank" class="link-btn">🌐 Website</a>` : ''}
+                        ${r.github_url ? `<a href="${r.github_url}" target="_blank" class="link-btn">💻 GitHub</a>` : ''}
+                        ${r.documentation ? `<a href="${r.documentation}" target="_blank" class="link-btn">📖 Docs</a>` : ''}
+                    </div>
+                </div>
+                `;
+            }
+
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function showReviewForm(resourceId, resourceName) {
+            const html = `
+                <div class="modal-section">
+                    <h4>Review: ${resourceName}</h4>
+                    <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem">
+                        <div>
+                            <label style="color:#a1a1aa;font-size:0.85rem">Rating</label>
+                            <div class="star-rating" style="font-size:1.5rem;cursor:pointer">
+                                ${[1,2,3,4,5].map(n => `<span data-rating="${n}" onclick="setRating(${n})" style="color:#eab308">☆</span>`).join('')}
+                            </div>
+                            <input type="hidden" id="review-rating" value="0">
+                        </div>
+                        <div>
+                            <label style="color:#a1a1aa;font-size:0.85rem">Title</label>
+                            <input type="text" id="review-title" placeholder="Short summary" style="width:100%;padding:0.5rem;background:#0a0a0f;border:1px solid #1e1e2e;border-radius:6px;color:#e4e4e7">
+                        </div>
+                        <div>
+                            <label style="color:#a1a1aa;font-size:0.85rem">Review</label>
+                            <textarea id="review-content" placeholder="Share your experience..." rows="4" style="width:100%;padding:0.5rem;background:#0a0a0f;border:1px solid #1e1e2e;border-radius:6px;color:#e4e4e7;resize:vertical"></textarea>
+                        </div>
+                        <div>
+                            <label style="color:#a1a1aa;font-size:0.85rem">Use Case (optional)</label>
+                            <input type="text" id="review-usecase" placeholder="e.g., Production inference, Local dev" style="width:100%;padding:0.5rem;background:#0a0a0f;border:1px solid #1e1e2e;border-radius:6px;color:#e4e4e7">
+                        </div>
+                        <div>
+                            <label style="color:#a1a1aa;font-size:0.85rem">Pros (comma-separated)</label>
+                            <input type="text" id="review-pros" placeholder="Fast, Easy to use, Great docs" style="width:100%;padding:0.5rem;background:#0a0a0f;border:1px solid #1e1e2e;border-radius:6px;color:#e4e4e7">
+                        </div>
+                        <div>
+                            <label style="color:#a1a1aa;font-size:0.85rem">Cons (comma-separated)</label>
+                            <input type="text" id="review-cons" placeholder="Expensive, Complex setup" style="width:100%;padding:0.5rem;background:#0a0a0f;border:1px solid #1e1e2e;border-radius:6px;color:#e4e4e7">
+                        </div>
+                        <button onclick="submitReview(${resourceId})" style="padding:0.75rem;background:#6366f1;border:none;border-radius:6px;color:white;font-weight:600;cursor:pointer">Submit Review</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-body').innerHTML = html;
+        }
+
+        function setRating(n) {
+            document.getElementById('review-rating').value = n;
+            document.querySelectorAll('.star-rating span').forEach((s, i) => {
+                s.textContent = i < n ? '★' : '☆';
+            });
+        }
+
+        async function submitReview(resourceId) {
+            const rating = parseInt(document.getElementById('review-rating').value);
+            const title = document.getElementById('review-title').value;
+            const content = document.getElementById('review-content').value;
+            const useCase = document.getElementById('review-usecase').value;
+            const pros = document.getElementById('review-pros').value.split(',').map(p => p.trim()).filter(p => p);
+            const cons = document.getElementById('review-cons').value.split(',').map(c => c.trim()).filter(c => c);
+
+            if (!rating || rating < 1 || rating > 5) {
+                alert('Please select a rating');
+                return;
+            }
+            if (!content) {
+                alert('Please write a review');
+                return;
+            }
+
+            const data = {
+                resource_id: resourceId,
+                rating: rating,
+                title: title,
+                content: content,
+                use_case: useCase,
+                pros: pros,
+                cons: cons
+            };
+
+            try {
+                const res = await fetch(`${API}/api/reviews`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    alert('Review submitted! Thank you.');
+                    closeModal();
+                } else {
+                    alert('Failed to submit review');
+                }
+            } catch(e) {
+                alert('Error: ' + e.message);
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        function getPricingClass(pricing) {
+            if (pricing === 'free') return 'pricing-free';
+            if (pricing === 'usage') return 'pricing-usage';
+            if (pricing === 'subscription' || pricing === 'enterprise') return 'pricing-sub';
+            return '';
+        }
+        
+        function formatPricing(pricing) {
+            if (pricing === 'free') return 'Free';
+            if (pricing === 'usage') return 'Usage-based';
+            if (pricing === 'subscription') return 'Subscription';
+            if (pricing === 'enterprise') return 'Enterprise';
+            if (pricing === 'freemium') return 'Freemium';
+            return pricing || 'Unknown';
+        }
+        
+        // Event listeners
+        document.getElementById('search').addEventListener('input', (e) => {
+            filters.search = e.target.value;
+            loadResources();
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('cat-btn')) {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                filters.category = e.target.dataset.category;
+                loadResources();
+            }
+            
+            if (e.target.classList.contains('pricing-btn')) {
+                document.querySelectorAll('.pricing-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                filters.pricing = e.target.dataset.pricing;
+                loadResources();
+            }
+        });
+        
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        
+        // Comparison functions
+        function toggleCompare(id, name) {
+            const checkbox = document.getElementById(`compare-${id}`);
+            const idx = compareList.findIndex(c => c.id === id);
+            
+            if (checkbox.checked) {
+                if (idx === -1 && compareList.length < 5) {
+                    compareList.push({ id, name });
+                } else if (idx === -1) {
+                    checkbox.checked = false;
+                    alert('Maximum 5 items to compare');
+                }
+            } else {
+                if (idx !== -1) {
+                    compareList.splice(idx, 1);
+                }
+            }
+            
+            updateCompareBar();
+        }
+        
+        function updateCompareBar() {
+            const bar = document.getElementById('compare-bar');
+            const count = document.getElementById('compare-count');
+            
+            if (compareList.length > 0) {
+                bar.style.display = 'flex';
+                count.textContent = compareList.length;
+            } else {
+                bar.style.display = 'none';
+            }
+        }
+        
+        function clearCompare() {
+            compareList = [];
+            document.querySelectorAll('.compare-checkbox').forEach(cb => cb.checked = false);
+            updateCompareBar();
+        }
+        
+        async function runComparison() {
+            if (compareList.length < 2) {
+                alert('Select at least 2 resources to compare');
+                return;
+            }
+            
+            const ids = compareList.map(c => c.id).join('&id=');
+            const data = await fetchAPI(`/api/compare?id=${ids}`);
+            
+            if (!data || !data.resources) {
+                alert('Failed to load comparison');
+                return;
+            }
+            
+            showComparisonModal(data.resources);
+        }
+        
+        function showComparisonModal(resources) {
+            const cols = resources.length;
+            
+            let html = `
+                <div class="modal-section">
+                    <h4>Comparing ${resources.length} Resources</h4>
+                    <div class="comparison-grid" style="--cols: ${cols}">
+                        <div class="comparison-row">
+                            <div class="comparison-cell header">Name</div>
+                            ${resources.map(r => `
+                                <div class="comparison-cell header">
+                                    <div class="resource-name">${r.name}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell label">Provider</div>
+                            ${resources.map(r => `
+                                <div class="comparison-cell">${r.provider || 'Unknown'}</div>
+                            `).join('')}
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell label">Category</div>
+                            ${resources.map(r => `
+                                <div class="comparison-cell">${r.category}</div>
+                            `).join('')}
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell label">Pricing</div>
+                            ${resources.map(r => `
+                                <div class="comparison-cell">${formatPricing(r.pricing_model)}</div>
+                            `).join('')}
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell label">Verified</div>
+                            ${resources.map(r => `
+                                <div class="comparison-cell">${r.is_verified ? '✓ Yes' : 'No'}</div>
+                            `).join('')}
+                        </div>
+                        <div class="comparison-row">
+                            <div class="comparison-cell label">Description</div>
+                            ${resources.map(r => `
+                                <div class="comparison-cell" style="font-size:0.8rem;color:#a1a1aa">${(r.description || '').substring(0, 100)}...</div>
+                            `).join('')}
+                        </div>
+            `;
+            
+            // Benchmarks row
+            const allBenchmarks = new Set();
+            resources.forEach(r => {
+                if (r.benchmarks) {
+                    r.benchmarks.forEach(b => allBenchmarks.add(b.name));
+                }
+            });
+            
+            if (allBenchmarks.size > 0) {
+                html += `<div class="comparison-row">
+                    <div class="comparison-cell label">Benchmarks</div>
+                    ${resources.map(r => {
+                        const benches = r.benchmarks || [];
+                        return `<div class="comparison-cell">
+                            <div class="comparison-bench">
+                                ${[...allBenchmarks].map(bname => {
+                                    const bench = benches.find(b => b.name === bname);
+                                    return `<div class="comparison-bench-item">
+                                        <span class="bench-name">${bname}:</span>
+                                        <span class="bench-val">${bench ? bench.score + '%' : '-'}</span>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>`;
+            }
+            
+            // Links row
+            html += `<div class="comparison-row">
+                <div class="comparison-cell label">Links</div>
+                ${resources.map(r => `
+                    <div class="comparison-cell">
+                        ${r.website ? `<a href="${r.website}" target="_blank" style="color:#6366f1">Website</a>` : ''}
+                        ${r.github_url ? `<a href="${r.github_url}" target="_blank" style="color:#6366f1;margin-left:0.5rem">GitHub</a>` : ''}
+                    </div>
+                `).join('')}
+            </div>`;
+            
+            html += `</div></div>`;
+            
+            document.getElementById('modal-name').textContent = 'Compare Resources';
+            document.getElementById('modal-provider').textContent = '';
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal').classList.add('active');
+        }
+        
+        // Start
+        init();
+    </script>
+</body>
+</html>
